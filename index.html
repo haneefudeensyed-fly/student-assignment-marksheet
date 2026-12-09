@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10223a"><title>Student Marks Portal</title>
+<style>
+:root{--navy:#10223a;--navy2:#1d4169;--ink:#17283d;--muted:#68798d;--line:#e4eaf1;--bg:#f4f7fb;--blue:#2d75d8;--soft:#eaf2ff;--shadow:0 18px 45px rgba(16,34,58,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}[hidden]{display:none!important}
+header{background:var(--navy);color:#fff}.bar{max-width:1120px;margin:auto;min-height:68px;padding:11px 20px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:11px;font-weight:850}.logo{width:39px;height:39px;border-radius:11px;background:white;color:var(--navy);display:grid;place-items:center}.bar a{color:#d9e6f5;text-decoration:none;font-size:13px;font-weight:750}
+main{max-width:1000px;margin:42px auto;padding:0 20px 56px}.intro{text-align:center;margin-bottom:25px}.eyebrow{font-size:11px;color:var(--blue);font-weight:850;letter-spacing:1.5px}.intro h1{font-size:clamp(30px,5vw,43px);color:var(--navy);letter-spacing:-1px;margin:10px 0}.intro p{color:var(--muted);line-height:1.6;max-width:650px;margin:auto}
+.card{max-width:580px;margin:auto;background:white;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:var(--shadow)}.head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.ico{width:43px;height:43px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:20px}.head strong{display:block}.head small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.switch{display:flex;gap:4px;padding:4px;background:#f1f5fa;border-radius:10px;margin-bottom:16px}.switch button{flex:1;border:0;border-radius:8px;background:transparent;color:#52677d;padding:10px 7px;font-size:12px;font-weight:850;cursor:pointer}.switch button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px #10223a14}
+label{display:block;font-size:12px;font-weight:750;color:#34475c;margin:15px 0 7px}input{width:100%;min-height:45px;border:1px solid #d7e0eb;border-radius:10px;padding:12px 13px;font:inherit;font-size:14px;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2d75d81c}
+.btn{width:100%;margin-top:17px;border:0;border-radius:10px;background:var(--blue);color:white;padding:13px 15px;font-size:13px;font-weight:850;cursor:pointer}.btn:hover{background:#205fb4}.btn:disabled{opacity:.6}.helper{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.msg{display:none;margin-top:13px;padding:11px 13px;border-radius:9px;font-size:13px;line-height:1.5}.msg.error{display:block;background:#fff1f2;border:1px solid #ffd3d8;color:#a92e3b}.msg.success{display:block;background:#edfbf4;border:1px solid #cceedd;color:#176a4c}.msg.info{display:block;background:#eff6ff;border:1px solid #d6e7ff;color:#275a92}
+.dash{max-width:900px;margin:24px auto 0}.welcome{background:linear-gradient(110deg,var(--navy),var(--navy2));color:white;border-radius:16px;padding:21px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px}.welcome small{color:#cbd9e9;text-transform:uppercase;font-size:10px;letter-spacing:1px;font-weight:850}.welcome h2{margin:6px 0 4px;font-size:21px}.welcome p{margin:0;color:#d7e3f1;font-size:13px}.outline{border:1px solid #71869f;color:white;background:transparent;border-radius:8px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.actions{text-align:right;margin:10px 0}.small{border:1px solid #d7e0eb;color:#34506d;background:white;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:750;cursor:pointer}
+.semester{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:13px 0}.semhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.semester h3{margin:0;color:var(--navy);font-size:18px}.metrics{display:flex;gap:8px;flex-wrap:wrap}.metric{background:#f5f8fc;border:1px solid #e7edf4;border-radius:9px;padding:8px 10px;min-width:88px}.metric small{display:block;font-size:9px;text-transform:uppercase;color:var(--muted);font-weight:850}.metric b{display:block;color:var(--navy);font-size:14px;margin-top:3px}.tw{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;min-width:470px}th{background:#f5f8fc;color:#63758a;text-align:left;font-size:10px;text-transform:uppercase;padding:10px}td{border-bottom:1px solid #edf1f5;padding:11px;font-size:13px}td.num,th.num{text-align:right}.empty{background:white;border:1px dashed #cad7e6;border-radius:13px;padding:23px;text-align:center;color:var(--muted);margin-top:13px}.foot{text-align:center;color:#8996a6;font-size:12px;margin:28px 0}
+@media(max-width:620px){main{margin:28px auto;padding:0 14px 42px}.card{padding:19px}.welcome{align-items:flex-start;flex-direction:column}.semhead{display:block}.metrics{margin-top:11px}.metric{flex:1}}
+@media print{header,.intro,.card,.actions,.foot,.outline{display:none!important}main{padding:0;margin:0}.welcome{background:white;color:#111;border:1px solid #bbb}.welcome small,.welcome p{color:#555}.semester{break-inside:avoid}}
+</style></head>
+<body>
+<header><div class="bar"><div class="brand"><div class="logo">SM</div>Student Marks Portal</div><a href="/admin.html">Admin Login ↗</a></div></header>
+<main>
+<section class="intro"><div class="eyebrow">STUDENT ACADEMIC PORTAL</div><h1>Your results, in one place.</h1><p>Use your college register number as your login ID. Create your password once, then sign in to view published marks.</p></section>
+<section class="card" id="authCard">
+ <div class="head"><div class="ico">♙</div><div><strong>Student account</strong><small>Create an account or sign in to view semester results.</small></div></div>
+ <div class="switch"><button id="loginTab" class="active" type="button">Student Sign In</button><button id="registerTab" type="button">Create Student Account</button></div>
+ <form id="loginForm"><label for="loginNumber">Register Number / Login ID</label><input id="loginNumber" maxlength="20" autocomplete="username" placeholder="Enter your college register number" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="btn" id="loginBtn">Sign in</button></form>
+ <form id="registerForm" hidden><label for="registerNumber">Register Number / Login ID</label><input id="registerNumber" maxlength="20" autocomplete="username" placeholder="Enter your college register number" required><label for="registerPassword">Create password (minimum 8 characters)</label><input id="registerPassword" type="password" minlength="8" autocomplete="new-password" required><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required><button class="btn" id="registerBtn">Create student account</button><div class="helper">No email address or personal PIN is required. Your register number is your login ID. Your register number must already be listed by the college.</div></form>
+ <div class="msg" id="authMessage" role="status" aria-live="polite"></div>
+</section>
+<section class="dash" id="dashboard" hidden><div class="welcome"><div><small>Student account</small><h2 id="studentName"></h2><p id="studentNumber"></p></div><button class="outline" id="signOutBtn">Sign out</button></div><div class="actions"><button class="small" id="printBtn">Print / Save PDF</button></div><div id="semesterResults"></div></section>
+<div class="foot">Only results published by your department appear here. Keep your password private.</div>
+</main>
+<script>
+const API="https://clwuttcwwsffbhdudess.supabase.co/functions/v1/student-portal-auth";
+const PUBLIC_KEY="sb_publishable_-M0FajJhwKyUxLY1nkEMvA_Z3znemb-";
+const STORE="studentMarksPortalSession";
+const $=id=>document.getElementById(id);
+let currentSession=null;
+function showMessage(text,type="error"){$("authMessage").textContent=text;$("authMessage").className="msg "+type;}
+function switchMode(mode){const reg=mode==="register";$("loginForm").hidden=reg;$("registerForm").hidden=!reg;$("loginTab").classList.toggle("active",!reg);$("registerTab").classList.toggle("active",reg);$("authMessage").className="msg";}
+$("loginTab").onclick=()=>switchMode("login");$("registerTab").onclick=()=>switchMode("register");
+async function api(action,payload={},token=null){const headers={"Content-Type":"application/json","apikey":PUBLIC_KEY};if(token)headers.Authorization="Bearer "+token;const response=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...payload})});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||"The request could not be completed.");return data;}
+function saveSession(session){currentSession=session;sessionStorage.setItem(STORE,JSON.stringify(session));}
+function clearSession(){currentSession=null;sessionStorage.removeItem(STORE);}
+async function signIn(registerNumber,password){const data=await api("login",{registerNumber,password});saveSession(data);return data;}
+function fmt(v){if(v===null||v===undefined||v==="")return "—";const n=Number(v);return Number.isFinite(n)?(Number.isInteger(n)?String(n):n.toFixed(2)):String(v);}
+function renderSemester(item){
+ const box=document.createElement("section");box.className="semester";
+ const top=document.createElement("div");top.className="semhead";
+ const title=document.createElement("h3");title.textContent=item.semester_name||("Semester "+item.semester);top.append(title);
+ const metrics=document.createElement("div");metrics.className="metrics";
+ [["Total",fmt(item.total_marks)+" / "+fmt(item.maximum_marks)],["Percentage",fmt(item.percentage)+"%"],["Arrears",item.arrears_subjects||"—"]].forEach(([k,v])=>{const m=document.createElement("div");m.className="metric";const s=document.createElement("small");s.textContent=k;const b=document.createElement("b");b.textContent=v;m.append(s,b);metrics.append(m);});
+ top.append(metrics);box.append(top);
+ const names=item.subject_names||[];const wrap=document.createElement("div");wrap.className="tw";
+ const table=document.createElement("table"),thead=document.createElement("thead"),hr=document.createElement("tr");
+ ["Subject","University Exam","Internal","Total"].forEach((v,i)=>{const th=document.createElement("th");th.textContent=v;if(i)th.className="num";hr.append(th);});thead.append(hr);table.append(thead);
+ const tbody=document.createElement("tbody");(item.marks||[]).forEach((marks,i)=>{const tr=document.createElement("tr");[names[i]||("Subject "+(i+1)),fmt(marks?.[0]),fmt(marks?.[1]),fmt(marks?.[2])].forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if(j)td.className="num";tr.append(td);});tbody.append(tr);});table.append(tbody);wrap.append(table);box.append(wrap);
+ if(item.combined_total!==null&&item.combined_total!==undefined){const p=document.createElement("p");p.className="helper";p.textContent=(item.combined_total_label||"Additional total")+": "+fmt(item.combined_total);box.append(p);}
+ return box;
+}
+async function loadDashboard(session){
+ currentSession=session;
+ const data=await api("my-results",{},session.access_token);
+ $("studentName").textContent=data.student.fullName;$("studentNumber").textContent="Register number: "+data.student.registerNumber;
+ const output=$("semesterResults");output.replaceChildren();
+ if(!data.semesters?.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Your account is active. Your semester results will appear here after they are published.";output.append(empty);}
+ else data.semesters.forEach(item=>output.append(renderSemester(item)));
+ $("authCard").hidden=true;$("dashboard").hidden=false;
+}
+async function restoreSession(){
+ let stored;try{stored=JSON.parse(sessionStorage.getItem(STORE)||"null")}catch{}
+ if(!stored?.refresh_token)return;
+ try{const fresh=await api("refresh-session",{refreshToken:stored.refresh_token});saveSession(fresh);await loadDashboard(fresh);}
+ catch{clearSession();}
+}
+$("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=$("registerBtn");button.disabled=true;button.textContent="Creating account…";
+ try{
+  const registerNumber=$("registerNumber").value.trim().toUpperCase(),password=$("registerPassword").value;
+  if(!/^[A-Z0-9-]{5,20}$/.test(registerNumber))throw new Error("Enter a valid college register number.");
+  if(password.length<8)throw new Error("Password must contain at least 8 characters.");
+  if(password!==$("confirmPassword").value)throw new Error("The passwords do not match.");
+  await api("register",{registerNumber,password});
+  const session=await signIn(registerNumber,password);
+  $("registerForm").reset();await loadDashboard(session);
+ }catch(error){showMessage(error.message||"Unable to create the account.");}
+ finally{button.disabled=false;button.textContent="Create student account";}
+});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=$("loginBtn");button.disabled=true;button.textContent="Signing in…";
+ try{const roll=$("loginNumber").value.trim().toUpperCase(),password=$("loginPassword").value;if(!/^[A-Z0-9-]{5,20}$/.test(roll))throw new Error("Enter your register number.");const session=await signIn(roll,password);await loadDashboard(session);}
+ catch(error){clearSession();showMessage(error.message||"Register number or password is incorrect.");}
+ finally{button.disabled=false;button.textContent="Sign in";}
+});
+$("signOutBtn").onclick=()=>{clearSession();$("dashboard").hidden=true;$("authCard").hidden=false;$("loginForm").reset();switchMode("login");};
+$("printBtn").onclick=()=>window.print();
+restoreSession();
+</script></body></html>
